@@ -52,6 +52,14 @@ Request ID and logger middleware run first, followed by `express.json()` and the
 - Hand-written URL and query parsing are replaced by `req.params` and `req.query`.
 - The centralized Express error flow handles errors from async route handlers and middleware.
 
+## Defense preparation
+
+1. **How does a request travel through this project?** `app.js` registers the request ID, logger, and JSON parser before mounting the router. A route in `songs.routes.js` selects validation and a controller; the controller calls `songs.model.js`, then returns the JSON response.
+2. **What is the difference between PUT and PATCH here?** PUT validates the full song input and replaces the editable fields. PATCH validates only the fields sent and merges them into the current record. Both update `updatedAt` in the model.
+3. **Why are data operations in the model?** `songs.model.js` owns validation rules and file access through `fs/promises`. Controllers do not know where the JSON file is stored, so request handling and persistence stay separate.
+
+For the demo, show `GET /`, the artist filter, one create or update request, a validation error, and an unsupported method response with its `Allow` header.
+
 ## Git workflow
 
 Create a new GitHub repository for Assignment 2. Make at least five meaningful commits over the work period, then submit a link to that repository and a ZIP of the same final code without `node_modules`. The ZIP filename should be `A2_<Group>_<Surname>.zip`.
