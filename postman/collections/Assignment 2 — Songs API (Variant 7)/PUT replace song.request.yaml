@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/songs/{{songId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Updated title",
+      "artist": "Example Artist",
+      "genre": "Rock",
+      "durationSec": 215
+    }
+order: 6000

@@ -1,0 +1,5 @@
+$kind: collection
+description: Express 5 implementation of the Variant 7 Songs API, including required error cases.
+variables:
+  baseUrl: http://localhost:3000
+  songId: 7a4c1f20-9b63-4e85-a210-6c3d8f5b1e90

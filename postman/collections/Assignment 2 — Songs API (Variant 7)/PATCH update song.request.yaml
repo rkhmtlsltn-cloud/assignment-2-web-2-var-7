@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/songs/{{songId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "genre": "Alternative"
+    }
+order: 7000
