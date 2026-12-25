@@ -7,7 +7,15 @@ const FIELDS = ['title', 'artist', 'genre', 'durationSec'];
 const REQUIRED_FIELDS = ['title', 'artist'];
 
 async function readAll() {
-  const content = await fs.readFile(DATA_FILE, 'utf8');
+  let content;
+  try {
+    content = await fs.readFile(DATA_FILE, 'utf8');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
+    await fs.writeFile(DATA_FILE, '[]\n', 'utf8');
+    return [];
+  }
   const records = JSON.parse(content);
   if (!Array.isArray(records)) throw new Error('Data file must contain a JSON array');
   return records;
