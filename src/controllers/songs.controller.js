@@ -30,9 +30,12 @@ async function updateSong(req, res) {
 
 async function deleteSong(req, res) {
   const deleted = await songsModel.remove(req.params.id);
+
   if (!deleted) return recordNotFound(res);
-  return res.status(204).end();
+
+  return res.status(204).send();
 }
+
 
 function recordNotFound(res) {
   return res.status(404).json({ error: { status: 404, message: 'Record not found' } });

@@ -6,4 +6,4 @@ headers:
 body:
   type: text
   content: '{"title":"missing comma" "artist":"Example"}'
-order: 9000
+order: 1000

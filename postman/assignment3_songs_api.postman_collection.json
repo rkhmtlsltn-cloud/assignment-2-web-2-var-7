@@ -1,0 +1,288 @@
+{
+  "info": {
+    "_postman_id": "a8f6b27e-1b3c-4d8a-9f27-3d6c4b2a1707",
+    "name": "Assignment 3 — Songs API (Variant 7)",
+    "description": "PostgreSQL Songs API, nested Comments API, iTunes details, and error cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "songId",
+      "value": "1d9e6b32-5f47-4a81-bc03-2e8f7d1a6c54"
+    },
+    {
+      "key": "commentId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 — Songs CRUD",
+      "item": [
+        {
+          "name": "GET API info",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/"
+          }
+        },
+        {
+          "name": "GET all songs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/songs"
+          }
+        },
+        {
+          "name": "GET songs filtered by artist",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/songs?artist=Nirvana"
+          }
+        },
+        {
+          "name": "GET one song (includes comments)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/songs/{{songId}}"
+          }
+        },
+        {
+          "name": "POST create song",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman example\",\n  \"artist\": \"Example Artist\",\n  \"genre\": \"Pop\",\n  \"durationSec\": 200\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/songs"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Created song returns 201', function () { pm.response.to.have.status(201); });",
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data.id) pm.collectionVariables.set('songId', body.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT replace song",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated title\",\n  \"artist\": \"Example Artist\",\n  \"genre\": \"Rock\",\n  \"durationSec\": 215\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/songs/{{songId}}"
+          }
+        },
+        {
+          "name": "PATCH update song",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"genre\": \"Alternative\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/songs/{{songId}}"
+          }
+        },
+        {
+          "name": "DELETE song",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/songs/{{songId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 — Comments",
+      "item": [
+        {
+          "name": "GET comments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/songs/{{songId}}/comments"
+          }
+        },
+        {
+          "name": "POST create comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"author\": \"Postman User\",\n  \"text\": \"Testing comments from Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/songs/{{songId}}/comments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Created comment returns 201', function () { pm.response.to.have.status(201); });",
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data.id) pm.collectionVariables.set('commentId', body.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE comment",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/songs/{{songId}}/comments/{{commentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 — iTunes",
+      "item": [
+        {
+          "name": "GET song details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/songs/{{songId}}/details"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 — Error cases",
+      "item": [
+        {
+          "name": "Error — invalid JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"missing comma\" \"artist\":\"Example\"}"
+            },
+            "url": "{{baseUrl}}/api/songs"
+          }
+        },
+        {
+          "name": "Error — validation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"artist\": 42,\n  \"durationSec\": -4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/songs"
+          }
+        },
+        {
+          "name": "Error — song not found",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/songs/00000000-0000-4000-8000-000000000000"
+          }
+        },
+        {
+          "name": "Error — invalid UUID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/songs/not-a-uuid"
+          }
+        },
+        {
+          "name": "Error — comment not found",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/songs/{{songId}}/comments/00000000-0000-4000-8000-000000000000"
+          }
+        },
+        {
+          "name": "Error — unknown path",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/unknown"
+          }
+        },
+        {
+          "name": "Error — unsupported method",
+          "request": {
+            "method": "OPTIONS",
+            "url": "{{baseUrl}}/api/songs"
+          }
+        }
+      ]
+    }
+  ]
+}

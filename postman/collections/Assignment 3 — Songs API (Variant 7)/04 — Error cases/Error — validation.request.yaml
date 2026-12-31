@@ -7,9 +7,8 @@ body:
   type: json
   content: |-
     {
-      "title": "Postman example",
-      "artist": "Example Artist",
-      "genre": "Pop",
-      "durationSec": 200
+      "title": "",
+      "artist": 42,
+      "durationSec": -4
     }
-order: 5000
+order: 2000

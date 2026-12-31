@@ -1,14 +1,5 @@
 [
   {
-    "id": "7a4c1f20-9b63-4e85-a210-6c3d8f5b1e90",
-    "title": "Asphalt 8",
-    "artist": "Macan",
-    "genre": "Hip-hop",
-    "durationSec": 184,
-    "createdAt": "2026-12-18T08:00:00Z",
-    "updatedAt": "2026-12-18T08:00:00Z"
-  },
-  {
     "id": "1d9e6b32-5f47-4a81-bc03-2e8f7d1a6c54",
     "title": "Dynasty",
     "artist": "Madk1d & Villain",
@@ -16,15 +7,6 @@
     "durationSec": 210,
     "createdAt": "2026-12-18T08:00:00Z",
     "updatedAt": "2026-12-18T08:00:00.000Z"
-  },
-  {
-    "id": "e3b7a905-2c61-4f8d-9a14-5b6e0c3f7281",
-    "title": "Всё идёт по плану",
-    "artist": "Егор Летов",
-    "genre": "Punk rock",
-    "durationSec": 220,
-    "createdAt": "2026-12-18T08:00:00Z",
-    "updatedAt": "2026-12-18T08:00:00Z"
   },
   {
     "id": "5c2a8e41-7d93-4b06-a1f5-9e3c6b2d8047",
@@ -43,5 +25,32 @@
     "durationSec": 301,
     "createdAt": "2026-12-18T08:00:00Z",
     "updatedAt": "2026-12-18T08:00:00Z"
+  },
+  {
+    "title": "TIPICHNAYA VECHERINKA S BASSEYNOM",
+    "artist": "Poshlaya Molly",
+    "genre": "Pop",
+    "durationSec": 546,
+    "id": "ba5a39c8-cbd6-4808-ab4e-49c8722f997a",
+    "createdAt": "2026-12-28T10:31:41.006Z",
+    "updatedAt": "2026-12-28T10:31:41.006Z"
+  },
+  {
+    "title": "KLETKA",
+    "artist": "Molchat Doma",
+    "genre": "Post-Punk",
+    "durationSec": 546,
+    "id": "def9bf43-3251-48c0-afb3-74ab0dd7de44",
+    "createdAt": "2026-12-28T10:32:27.869Z",
+    "updatedAt": "2026-12-28T10:32:27.869Z"
+  },
+  {
+    "title": "SUDNO",
+    "artist": "Molchat Doma",
+    "genre": "Post-Punk",
+    "durationSec": 546,
+    "id": "723d9307-6e6a-43e6-85ef-d28f5eb61e37",
+    "createdAt": "2026-12-30T04:53:21.546Z",
+    "updatedAt": "2026-12-30T04:53:21.546Z"
   }
 ]

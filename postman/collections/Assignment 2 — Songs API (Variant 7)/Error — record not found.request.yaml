@@ -1,4 +1,0 @@
-$kind: http-request
-url: "{{baseUrl}}/api/songs/no-such-song"
-method: GET
-order: 11000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/songs/{{songId}}/comments"
+method: GET
+order: 1000

@@ -2,9 +2,13 @@
 workspace:
   id: f2455083-6ffe-497f-8369-49fb6d12d911
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
 cloudResources:
   collections:
-    ../postman/collections/Assignment 2 — Songs API (Variant 7): 5c779a16-fcb9-44fb-bf8e-010bddc15337
+    ../postman/collections/Assignment 2 — Songs API (Variant 7): e5c187c7-a078-4792-8f1d-40329e3b9795
+    ../postman/collections/Assignment 2 — Songs API (Variant 7) Copy: b25a8172-4b1f-4c06-9f05-8a8ee03d1eed
+    ../postman/collections/Assignment 3 — Songs API (Variant 7): 90f0bb1e-af33-4337-96b8-2048be9d8d1c
 
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:

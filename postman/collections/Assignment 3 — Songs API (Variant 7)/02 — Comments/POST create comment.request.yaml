@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/songs/{{songId}}/comments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "author": "Postman User",
+      "text": "Testing comments from Postman"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Created comment returns 201', function () { pm.response.to.have.status(201); });
+      const body = pm.response.json();
+      if (body.data && body.data.id) pm.collectionVariables.set('commentId', body.data.id);
+    language: text/javascript
+order: 2000

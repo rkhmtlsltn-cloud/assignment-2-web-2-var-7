@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/songs"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Postman example",
+      "artist": "Example Artist",
+      "genre": "Pop",
+      "durationSec": 200
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Created song returns 201', function () { pm.response.to.have.status(201); });
+      const body = pm.response.json();
+      if (body.data && body.data.id) pm.collectionVariables.set('songId', body.data.id);
+    language: text/javascript
+order: 5000
